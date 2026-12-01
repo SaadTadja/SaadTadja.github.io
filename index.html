@@ -412,6 +412,31 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
 .contact-item svg { flex: none; color: var(--accent); }
 .contact-item span { color: var(--text-dim); }
 
+/* ---------- recruiter funnel ---------- */
+.funnel {
+  margin-top: 2.5rem; padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel);
+}
+.funnel-intro { color: var(--text-dim); margin: 0 0 1.25rem; max-width: 60ch; }
+.field-grid { display: grid; gap: .9rem 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-bottom: .9rem; }
+.field { display: flex; flex-direction: column; gap: .35rem; font-size: .85rem; color: var(--text-dim); }
+.field input, .field select, .field textarea {
+  font: inherit; font-size: .95rem; color: var(--text);
+  background: var(--bg-raised); border: 1px solid var(--line); border-radius: 8px;
+  padding: .6rem .7rem; width: 100%;
+}
+.field textarea { resize: vertical; min-height: 6rem; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.field input[aria-invalid="true"] { border-color: #e5484d; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.funnel-note { font-size: .8rem; color: var(--text-faint); margin: .75rem 0 0; }
+.funnel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: 1rem; }
+.funnel-actions .btn { cursor: pointer; font: inherit; }
+.funnel-actions .btn[disabled] { opacity: .6; cursor: wait; }
+.funnel-status { margin: 0; font-size: .9rem; color: var(--text-dim); }
+.funnel-status.ok { color: var(--accent); }
+.funnel-status.err { color: #e5484d; }
+
 /* ---------- footer ---------- */
 .site-footer { border-top: 1px solid var(--line); padding: 1.75rem 0; }
 .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
@@ -463,8 +488,8 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
     <h1 id="hero-title" aria-label="I build AI systems from the business need to production."><span class="type-target">I build AI systems from the business need to <em>production</em>.</span><span class="caret" aria-hidden="true"></span></h1>
     <p class="hero-intro">
       Final-year engineering student at ESITH Casablanca. I design and ship LLM agents, machine-learning
-      pipelines and the full-stack systems that run them — currently building an end-to-end AI agent
-      platform at EHC Groupe. Business &amp; Data Management background, so I start from the problem
+      pipelines and the full-stack systems that run them, most recently an end-to-end AI agent
+      platform built during my internship at EHC Groupe. Business &amp; Data Management background, so I start from the problem
       rather than the model.
     </p>
     <p class="pill">
@@ -475,6 +500,7 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
       <a class="btn btn-primary" href="#projects">View projects</a>
       <a class="btn" href="https://github.com/SaadTadja" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a class="btn" href="Saad_Tadjaoui_cv.pdf" download>Download résumé</a>
+      <a class="btn" href="#propose">Propose an internship</a>
     </div>
   </div>
 
@@ -663,10 +689,10 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
           <img class="xp-logo" src="ehc_logo.png" alt="" width="44" height="44" loading="lazy">
           <div>
             <h3 class="xp-role">Software Development Intern</h3>
-            <p class="xp-meta">EHC Groupe · Casablanca · Jul 2026 – Present</p>
+            <p class="xp-meta">EHC Groupe · Casablanca · Jul 2026 – Aug 2026</p>
             <p class="xp-sub">Internal AI automation platform</p>
             <ul>
-              <li>Building an internal platform that integrates an LLM agent, using prompt design and the
+              <li>Built an internal platform that integrates an LLM agent, using prompt design and the
                   Claude API, orchestrated with n8n.</li>
               <li>Responsible for delivery across the stack — data model, backend services, real-time
                   updates and front-end interface — including reliability and testing.</li>
@@ -827,6 +853,72 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
           <span>Casablanca, Morocco</span>
         </div>
       </div>
+
+      <!-- Recruiter funnel: the form posts to an n8n webhook, which replies to the
+           recruiter with the résumé, notifies Saad and logs the lead. -->
+      <div class="funnel" id="propose">
+        <h3 class="sub-title">Propose an internship</h3>
+        <p class="funnel-intro">Tell me about the mission. You get my résumé by email straight away, and I reply personally within 48 hours.</p>
+        <form id="lead-form" novalidate>
+          <div class="field-grid">
+            <label class="field">
+              <span>Your name *</span>
+              <input name="name" type="text" autocomplete="name" required maxlength="120">
+            </label>
+            <label class="field">
+              <span>Role</span>
+              <input name="role" type="text" autocomplete="organization-title" maxlength="120" placeholder="e.g. Talent Acquisition, Data Lead">
+            </label>
+            <label class="field">
+              <span>Company *</span>
+              <input name="company" type="text" autocomplete="organization" required maxlength="120">
+            </label>
+            <label class="field">
+              <span>Work email *</span>
+              <input name="email" type="email" autocomplete="email" required maxlength="160">
+            </label>
+            <label class="field">
+              <span>Opportunity</span>
+              <select name="opportunity">
+                <option>PFE internship (6 months)</option>
+                <option>Pre-hire internship</option>
+                <option>Graduate role</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Desired start</span>
+              <input name="start" type="month" min="2027-01" value="2027-02">
+            </label>
+            <label class="field">
+              <span>Focus</span>
+              <select name="focus">
+                <option>LLM agents &amp; generative AI</option>
+                <option>Machine learning &amp; data</option>
+                <option>MLOps &amp; automation</option>
+                <option>AI solutions consulting / presales</option>
+                <option>Technical business analysis</option>
+                <option>Other</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Location</span>
+              <input name="location" type="text" maxlength="120" placeholder="City, country or remote">
+            </label>
+          </div>
+          <label class="field">
+            <span>Mission brief or job link</span>
+            <textarea name="message" rows="4" maxlength="3000"></textarea>
+          </label>
+          <!-- honeypot: humans leave it empty -->
+          <label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
+          <p class="funnel-note">Your details are used only to answer this request.</p>
+          <div class="funnel-actions">
+            <button class="btn btn-primary" type="submit" id="lead-submit">Send the proposal</button>
+            <p class="funnel-status" id="lead-status" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -856,6 +948,68 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
 </footer>
 
 <script>
+/* Recruiter funnel.
+   LEAD_WEBHOOK is the production URL of the n8n "Webhook" node (see funnel/README.md).
+   Until it is set, the form falls back to a pre-filled email so no lead is lost. */
+(function () {
+  var LEAD_WEBHOOK = '';
+  var FALLBACK_EMAIL = 'saadodin3@gmail.com';
+
+  var form = document.getElementById('lead-form');
+  if (!form) return;
+  var status = document.getElementById('lead-status');
+  var button = document.getElementById('lead-submit');
+
+  function say(text, kind) {
+    status.textContent = text;
+    status.className = 'funnel-status' + (kind ? ' ' + kind : '');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = {};
+    Array.prototype.forEach.call(form.elements, function (el) {
+      if (el.name) data[el.name] = (el.value || '').trim();
+    });
+    if (data.website) return; /* bot */
+
+    var missing = ['name', 'company', 'email'].filter(function (k) { return !data[k]; });
+    var emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email);
+    ['name', 'company', 'email'].forEach(function (k) {
+      form.elements[k].setAttribute('aria-invalid', String(missing.indexOf(k) > -1 || (k === 'email' && !emailOk)));
+    });
+    if (missing.length || !emailOk) { say('Please fill in your name, company and a valid email.', 'err'); return; }
+
+    delete data.website;
+    data.page = location.href;
+    data.submittedAt = new Date().toISOString();
+
+    if (!LEAD_WEBHOOK) {
+      var body = 'Name: ' + data.name + ' (' + (data.role || '-') + ')\nCompany: ' + data.company +
+        '\nEmail: ' + data.email + '\nOpportunity: ' + data.opportunity + '\nStart: ' + data.start +
+        '\nFocus: ' + data.focus + '\nLocation: ' + (data.location || '-') + '\n\n' + (data.message || '');
+      location.href = 'mailto:' + FALLBACK_EMAIL + '?subject=' +
+        encodeURIComponent('Internship proposal - ' + data.company) + '&body=' + encodeURIComponent(body);
+      say('Your email app is opening with the proposal ready to send.', 'ok');
+      return;
+    }
+
+    button.disabled = true;
+    say('Sending...');
+    fetch(LEAD_WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      if (!res.ok) throw new Error(res.status);
+      form.reset();
+      say('Thank you. My résumé is on its way to ' + data.email + ', and I will reply within 48 hours.', 'ok');
+    }).catch(function () {
+      say('Sending failed. Please email me directly at ' + FALLBACK_EMAIL + '.', 'err');
+    }).then(function () { button.disabled = false; });
+  });
+})();
+
 /* Hero typing effect.
    The full headline is in the HTML, so it renders with JS disabled and screen
    readers use the h1's aria-label. This only replays it visually. */
