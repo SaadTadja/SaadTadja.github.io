@@ -1,0 +1,163 @@
+{
+  "name": "Portfolio recruiter funnel",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "portfolio-lead",
+        "responseMode": "onReceived",
+        "options": {
+          "allowedOrigins": "https://saadtadja.github.io"
+        }
+      },
+      "id": "a1",
+      "name": "Lead webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 300],
+      "webhookId": "portfolio-lead"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            { "id": "f1", "name": "name", "value": "={{ ($json.body.name || '').slice(0,120) }}", "type": "string" },
+            { "id": "f2", "name": "role", "value": "={{ ($json.body.role || '').slice(0,120) }}", "type": "string" },
+            { "id": "f3", "name": "company", "value": "={{ ($json.body.company || '').slice(0,120) }}", "type": "string" },
+            { "id": "f4", "name": "email", "value": "={{ ($json.body.email || '').trim().toLowerCase() }}", "type": "string" },
+            { "id": "f5", "name": "opportunity", "value": "={{ $json.body.opportunity || '' }}", "type": "string" },
+            { "id": "f6", "name": "start", "value": "={{ $json.body.start || '' }}", "type": "string" },
+            { "id": "f7", "name": "focus", "value": "={{ $json.body.focus || '' }}", "type": "string" },
+            { "id": "f8", "name": "location", "value": "={{ $json.body.location || '' }}", "type": "string" },
+            { "id": "f9", "name": "message", "value": "={{ ($json.body.message || '').slice(0,3000) }}", "type": "string" },
+            { "id": "f10", "name": "submittedAt", "value": "={{ $json.body.submittedAt || $now.toISO() }}", "type": "string" },
+            { "id": "f11", "name": "isValid", "value": "={{ /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test($json.body.email || '') && !!$json.body.name && !!$json.body.company && !$json.body.website }}", "type": "boolean" }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a2",
+      "name": "Clean lead",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": { "caseSensitive": true, "typeValidation": "strict" },
+          "conditions": [
+            { "id": "c1", "leftValue": "={{ $json.isValid }}", "rightValue": true, "operator": { "type": "boolean", "operation": "true", "singleValue": true } }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "a3",
+      "name": "Valid lead?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [440, 300]
+    },
+    {
+      "parameters": {
+        "url": "https://saadtadja.github.io/Saad_Tadjaoui_cv.pdf",
+        "options": {
+          "response": { "response": { "responseFormat": "file", "outputPropertyName": "cv" } }
+        }
+      },
+      "id": "a4",
+      "name": "Fetch résumé PDF",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [660, 200]
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Clean lead').item.json.email }}",
+        "subject": "=Saad Tadjaoui, résumé and availability ({{ $('Clean lead').item.json.company }})",
+        "emailType": "text",
+        "message": "=Bonjour {{ $('Clean lead').item.json.name }},\n\nMerci pour votre proposition de la part de {{ $('Clean lead').item.json.company }}. Vous trouverez mon CV en pièce jointe.\n\nJe suis élève ingénieur en dernière année à l'ESITH Casablanca (Génie industriel, Business & Data Management), disponible pour un stage de fin d'études de six mois à partir du 1er février 2027. Mes projets sont présentés sur https://saadtadja.github.io et mon code sur https://github.com/SaadTadja.\n\nJe lis votre message et je vous réponds personnellement sous 48 heures.\n\nThank you for your message. My résumé is attached, and I will reply personally within 48 hours.\n\nSaad Tadjaoui\n+212 600 949 593",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Saad Tadjaoui",
+          "attachmentsUi": { "attachmentsBinary": [ { "property": "cv" } ] }
+        }
+      },
+      "id": "a5",
+      "name": "Auto-reply to recruiter",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [880, 200],
+      "credentials": { "gmailOAuth2": { "id": "", "name": "Gmail saadodin3" } }
+    },
+    {
+      "parameters": {
+        "sendTo": "saadodin3@gmail.com",
+        "subject": "=Nouveau lead portfolio : {{ $('Clean lead').item.json.company }} ({{ $('Clean lead').item.json.focus }})",
+        "emailType": "text",
+        "message": "=Nom : {{ $('Clean lead').item.json.name }} ({{ $('Clean lead').item.json.role }})\nEntreprise : {{ $('Clean lead').item.json.company }}\nE-mail : {{ $('Clean lead').item.json.email }}\nOpportunité : {{ $('Clean lead').item.json.opportunity }}\nDébut souhaité : {{ $('Clean lead').item.json.start }}\nDomaine : {{ $('Clean lead').item.json.focus }}\nLieu : {{ $('Clean lead').item.json.location }}\nReçu le : {{ $('Clean lead').item.json.submittedAt }}\n\nMessage :\n{{ $('Clean lead').item.json.message }}\n\nLe CV a été envoyé automatiquement. Répondre sous 48 h.",
+        "options": { "appendAttribution": false }
+      },
+      "id": "a6",
+      "name": "Notify Saad",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [1100, 200],
+      "credentials": { "gmailOAuth2": { "id": "", "name": "Gmail saadodin3" } }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": { "__rl": true, "mode": "url", "value": "PASTE_GOOGLE_SHEET_URL" },
+        "sheetName": { "__rl": true, "mode": "name", "value": "Leads" },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "submittedAt": "={{ $('Clean lead').item.json.submittedAt }}",
+            "name": "={{ $('Clean lead').item.json.name }}",
+            "role": "={{ $('Clean lead').item.json.role }}",
+            "company": "={{ $('Clean lead').item.json.company }}",
+            "email": "={{ $('Clean lead').item.json.email }}",
+            "opportunity": "={{ $('Clean lead').item.json.opportunity }}",
+            "start": "={{ $('Clean lead').item.json.start }}",
+            "focus": "={{ $('Clean lead').item.json.focus }}",
+            "location": "={{ $('Clean lead').item.json.location }}",
+            "message": "={{ $('Clean lead').item.json.message }}",
+            "status": "CV envoyé, réponse à faire"
+          }
+        },
+        "options": {}
+      },
+      "id": "a7",
+      "name": "Log lead in Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1320, 200],
+      "credentials": { "googleSheetsOAuth2Api": { "id": "", "name": "Google Sheets saadodin3" } }
+    },
+    {
+      "parameters": {},
+      "id": "a8",
+      "name": "Ignore spam or invalid",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [660, 420]
+    }
+  ],
+  "connections": {
+    "Lead webhook": { "main": [[{ "node": "Clean lead", "type": "main", "index": 0 }]] },
+    "Clean lead": { "main": [[{ "node": "Valid lead?", "type": "main", "index": 0 }]] },
+    "Valid lead?": {
+      "main": [
+        [{ "node": "Fetch résumé PDF", "type": "main", "index": 0 }],
+        [{ "node": "Ignore spam or invalid", "type": "main", "index": 0 }]
+      ]
+    },
+    "Fetch résumé PDF": { "main": [[{ "node": "Auto-reply to recruiter", "type": "main", "index": 0 }]] },
+    "Auto-reply to recruiter": { "main": [[{ "node": "Notify Saad", "type": "main", "index": 0 }]] },
+    "Notify Saad": { "main": [[{ "node": "Log lead in Google Sheets", "type": "main", "index": 0 }]] }
+  },
+  "settings": { "executionOrder": "v1" },
+  "active": false
+}
