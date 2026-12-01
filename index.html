@@ -587,20 +587,48 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
 
         <div class="proj">
           <div class="proj-top">
-            <h3>AI Automation Platform</h3>
-            <span class="proj-kind">EHC Groupe · private</span>
+            <h3>AI Recruitment Agent</h3>
+            <span class="proj-kind">EHC Groupe</span>
           </div>
           <p>
-            Internal platform work combining LLM agent integration with full-stack delivery — from the data
-            model and services through to the interface. Built with the Claude API and orchestrated with n8n.
+            Recruitment agent and internal platforms for an HR consultancy, designed from the business process
+            before any code was written. Built with the Claude API and orchestrated with n8n.
           </p>
+          <ul>
+            <li><span class="metric">2 months</span> of interviews mapping <span class="metric">30</span> recruiter tasks before choosing what to automate.</li>
+            <li>Candidate scoring kept deterministic and explainable; the LLM only drafts and extracts.</li>
+            <li>Falls back to a rule engine if the API fails; replayable action log; <span class="metric">38/38</span> end-to-end tests.</li>
+            <li><span class="metric">3 platforms</span> in production, <span class="metric">245</span> design decisions documented, <span class="metric">290/290</span> scenario checks.</li>
+          </ul>
           <p style="color:var(--text-faint);font-size:.84rem">
-            Further detail is covered by confidentiality.
+            Code is private; further detail is covered by confidentiality.
           </p>
           <div class="tags">
-            <span class="tag">Next.js/React</span><span class="tag">Node.js/Express</span>
-            <span class="tag">FastAPI</span><span class="tag">MongoDB</span><span class="tag">Claude API</span>
-            <span class="tag">n8n</span><span class="tag">Docker</span>
+            <span class="tag">Claude API</span><span class="tag">n8n</span><span class="tag">FastAPI</span>
+            <span class="tag">Node.js</span><span class="tag">Next.js</span><span class="tag">MongoDB</span><span class="tag">Docker</span>
+          </div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-top">
+            <h3>SafarIA</h3>
+            <span class="proj-kind">LLM agent · evaluation</span>
+          </div>
+          <p>
+            Tool-using RAG agent with its own evaluation harness, written without an agent framework so every
+            tool call and failure path is explicit.
+          </p>
+          <ul>
+            <li>Function-calling loop over document search and <span class="metric">4 tools</span>; right tool chosen in <span class="metric">31/31</span> scenarios at <span class="metric">$0.0004</span> per query.</li>
+            <li>Testing showed the agent answered from memory instead of the documents (<span class="metric">0/6</span>); a grounding constraint and a confidence threshold fixed it (<span class="metric">6/6</span>).</li>
+            <li>LLM judge validated against annotated cases before being trusted.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">FastAPI</span><span class="tag">RAG</span>
+            <span class="tag">Function calling</span><span class="tag">Embeddings</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/SaadTadja/SafarIA-Assistant" target="_blank" rel="noopener noreferrer">Source →</a>
           </div>
         </div>
 
@@ -616,7 +644,7 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
           <ul>
             <li>FastAPI serving with prediction logging.</li>
             <li>Airflow monitors a <span class="metric">14-day rolling RMSE</span> and triggers retraining.</li>
-            <li>Chronological validation with no data leakage.</li>
+            <li>Found a future-information leak in my own time-based validation; fixing it lowered the scores but made the comparison trustworthy.</li>
             <li>Promotion audit — a new model ships only if it beats the one in production.</li>
           </ul>
           <div class="tags">
@@ -625,6 +653,27 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
           </div>
           <div class="proj-links">
             <a href="https://github.com/SaadTadja/smart-supply-forecaster" target="_blank" rel="noopener noreferrer">Source →</a>
+          </div>
+        </div>
+
+        <div class="proj">
+          <div class="proj-top">
+            <h3>Satisfaction Estimate</h3>
+            <span class="proj-kind">NLP</span>
+          </div>
+          <p>
+            Estimates the share of satisfied customers from 200,000 reviews, with an error bar you can trust.
+          </p>
+          <ul>
+            <li>TF-IDF and logistic regression, <span class="metric">macro-F1 0.92</span> on a test set read once.</li>
+            <li>Estimation error divided by <span class="metric">10.5</span> on held-out data.</li>
+            <li>Temperature calibration (ECE <span class="metric">0.055 → 0.008</span>), abstention zone, bootstrap intervals; 57 tests.</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">NLP</span><span class="tag">Calibration</span>
+          </div>
+          <div class="proj-links">
+            <a href="https://github.com/SaadTadja/nlp-satisfaction" target="_blank" rel="noopener noreferrer">Source →</a>
           </div>
         </div>
 
@@ -695,7 +744,8 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
               <li>Built an internal platform that integrates an LLM agent, using prompt design and the
                   Claude API, orchestrated with n8n.</li>
               <li>Responsible for delivery across the stack — data model, backend services, real-time
-                  updates and front-end interface — including reliability and testing.</li>
+                  updates and front-end interface — including reliability and testing (38/38 end-to-end tests).</li>
+              <li>Delivered 3 platforms in production (recruitment, invoicing, project portfolio) and a document archive.</li>
               <li>Stack: Next.js/React, Node.js/Express, Python/FastAPI, MongoDB, Docker.</li>
             </ul>
           </div>
@@ -707,8 +757,8 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
             <h3 class="xp-role">AI Automation Consultant</h3>
             <p class="xp-meta">EHC Groupe · May 2026 – Jun 2026</p>
             <ul>
-              <li>Mapped an end-to-end business process and authored the functional specification that became
-                  the blueprint for the platform.</li>
+              <li>Spent two months interviewing recruiters and mapping 30 tasks, then authored the functional
+                  specification that became the blueprint for the platform.</li>
             </ul>
           </div>
         </div>
@@ -854,11 +904,10 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
         </div>
       </div>
 
-      <!-- Recruiter funnel: the form posts to an n8n webhook, which replies to the
-           recruiter with the résumé, notifies Saad and logs the lead. -->
+      <!-- Recruiter funnel: qualifies the request; sends it by email until a webhook is configured. -->
       <div class="funnel" id="propose">
         <h3 class="sub-title">Propose an internship</h3>
-        <p class="funnel-intro">Tell me about the mission. You get my résumé by email straight away, and I reply personally within 48 hours.</p>
+        <p class="funnel-intro">Tell me about the mission and I will reply personally within 48 hours.</p>
         <form id="lead-form" novalidate>
           <div class="field-grid">
             <label class="field">
@@ -1003,7 +1052,7 @@ a.proj:hover { border-color: var(--accent); transform: translateY(-2px); }
     }).then(function (res) {
       if (!res.ok) throw new Error(res.status);
       form.reset();
-      say('Thank you. My résumé is on its way to ' + data.email + ', and I will reply within 48 hours.', 'ok');
+      say('Thank you. I will reply to ' + data.email + ' within 48 hours.', 'ok');
     }).catch(function () {
       say('Sending failed. Please email me directly at ' + FALLBACK_EMAIL + '.', 'err');
     }).then(function () { button.disabled = false; });
